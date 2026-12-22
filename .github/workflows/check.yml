@@ -1,0 +1,24 @@
+name: Test hook
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+      - name: Setup bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install the dependencies
+        run: bun install --frozen-lockfile
+      - name: Linter check
+        run: bun run lint
+      - name: Tests check
+        run: bun run test:coverage

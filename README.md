@@ -18,30 +18,91 @@ data the proxy carries.
 ## Example
 
 ```javascript
-import adam from 'objective-adam';
+import adam from 'objective-gen';
 
-const request = {
+const x = {
     ...adam,
-    getHeaders() {
-        return this.stream.headers;
-    },
 
-    origin: {
-        ...adam,
-        getBody() {
-            return this.body;
-        },
+    getPropX() {
+        return this.propx;
     },
-
-    stream: { headers: { 'content-type': 'text/plain' } },
-    body: { x: 'x0' },
 };
 
-request.getBody(); // { x: 'x0' } — origin method, own data
+const y = {
+    ...adam,
 
-const view = request.getOrigin({ body: { x: 'x1' } });
-view.getHeaders(); // { 'content-type': 'text/plain' } — origin methods
-view.getBody(); // { x: 'x1' } — proxy data
+    getPropY() {
+        return this.propy;
+    },
+};
+
+const overridedX = {
+    ...x,
+
+    getPropX() {
+        return this.anotherx;
+    },
+};
+
+const mutatedX = {
+    ...x,
+
+    getPropX() {
+        return this.getOrigin().getPropX() + ' was mutated';
+    },
+};
+
+const implX = { ...x, propx: 'clear propx' };
+implX.getPropX(); // clear propx;
+
+const anotherImplX = {
+    ...overridedX,
+    origin: x,
+    propx: 'clear propx',
+    anotherx: 'overrided propx',
+}; // { ...overrideX, origin: implX, anotherx: 'overrided propx' };
+anotherImplX.getPropX(); // 'overrided propx'
+
+const mutatedImplX = { ...mutatedX, origin: implX };
+mutatedImplX.getPropX(); // 'clear propx was mutated'
+
+const compositionOne = {
+    ...mutatedX,
+    ...overridedX,
+    origin: implX,
+    anotherx: 'overrided propx',
+};
+compositionOne.getPropX(); // overrided propx
+
+const compositionTwo = {
+    ...overridedX,
+    ...mutatedX,
+    origin: implX,
+    anotherx: 'another overrided propx',
+};
+compositionOne.getPropX(); // another overrided propx was mutated
+
+const compositionThree = {
+    ...mutatedX,
+    origin: anotherImplX,
+};
+compositionThree.getPropX(); // overrided propx was mutated
+
+const compositionFoure = {
+    ...overridedX,
+    origin: mutatedImplX,
+    anotherx: 'yet another overrided propx',
+};
+compositionFoure.getPropX(); // yet another overrided propx
+
+const compositionFive = {
+    ...mutatedImplX,
+    origin: mutatedImplX,
+};
+compositionFive.getPropX(); // clear propx was mutated was mutated
+
+const another = { ...y, ...mutatedX, origin: implX, propy: 'clear propy' };
+another.getPropY(); // 'clear propy'
 ```
 
 ## License

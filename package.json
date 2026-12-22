@@ -1,6 +1,6 @@
 {
     "name": "objective-adam",
-    "version": "1.0.0",
+    "version": "0.0.0",
     "description": "The primordial object for spread-composed programs: origin chains with data-over-method views",
     "keywords": [
         "object",
@@ -16,7 +16,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/volatilization/objective-adam"
+        "url": "https://github.com/volatilization/objective-gen"
     },
     "license": "ISC",
     "type": "module",
@@ -32,6 +32,22 @@
         "access": "public"
     },
     "scripts": {
-        "test": "bun test ./test"
+        "lint": "bun lint --no-script --config .configs/eslint.mjs",
+        "fmt": "bun fmt --no-script --check --config .configs/prettier.mjs .",
+        "test": "bun test ./test/unit",
+        "test:coverage": "./.scripts/coverage.sh",
+        "release": "release-it --config .configs/release-it.mjs --no-npm.publish --no-github",
+        "release:no-increment": "release-it --ci --config .configs/release-it.mjs --no-increment --no-git"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@eslint/json": "^2.1.2",
+        "@eslint/markdown": "^9.0.0",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.2.0",
+        "eslint-plugin-prettier": "^5.5.7",
+        "globals": "^17.15.0",
+        "prettier": "^3.10.3",
+        "release-it": "^21.3.0"
     }
 }
