@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'bun:test';
 
-import adam from 'objective-adam';
+import adam from 'objective-gen';
 
 describe('adam', () => {
     it('getOrigin copies the object itself when there is no origin', () => {
