@@ -1,0 +1,37 @@
+{
+    "name": "objective-adam",
+    "version": "1.0.0",
+    "description": "The primordial object for spread-composed programs: origin chains with data-over-method views",
+    "keywords": [
+        "object",
+        "spread",
+        "composition",
+        "origin",
+        "oop",
+        "no-classes"
+    ],
+    "author": {
+        "name": "volatilization",
+        "email": "volatilization@yandex.ru"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/volatilization/objective-adam"
+    },
+    "license": "ISC",
+    "type": "module",
+    "main": "src/js/adam.js",
+    "exports": {
+        ".": "./src/js/adam.js",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "src"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "test": "bun test ./test"
+    }
+}
