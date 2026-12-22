@@ -1,4 +1,4 @@
-# objective-adam
+# objective-gen
 
 The primordial object for spread-composed programs.
 

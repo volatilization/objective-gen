@@ -12,7 +12,7 @@ Bun-based single-file library. Source is `src/js/adam.js`; unit tests in `test/u
 
 ## Gotchas
 
-- Package name is `objective-adam`, but the repo/npm package is published as `objective-gen`. Tests import from `'objective-adam'` (resolved via package.json `name`), not a relative path — keep that consistent when adding tests.
+- Package (and npm) name is `objective-gen`; tests import from `'objective-gen'` (resolved via package.json `name`), not a relative path — keep that consistent when adding tests.
 - Only `src/` is published (`files` field); entry is `src/js/adam.js` with a bare `.` export.
 - `test:coverage` also runs `./test/e2e`, which does not exist yet — adding e2e tests there will make them coverage-gated.
 - Formatting: single quotes, 4-space tabs (Prettier). `.scratches/`, `.configs/` are lint-ignored; use `.scratches/` for throwaway experiments.

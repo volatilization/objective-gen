@@ -1,6 +1,6 @@
 {
-    "name": "objective-adam",
-    "version": "0.0.0",
+    "name": "objective-gen",
+    "version": "0.0.1",
     "description": "The primordial object for spread-composed programs: origin chains with data-over-method views",
     "keywords": [
         "object",
